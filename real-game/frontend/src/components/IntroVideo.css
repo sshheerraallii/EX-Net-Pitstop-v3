@@ -93,44 +93,10 @@
   transform: translateY(-2vh);
 }
 
-/* --- Logo lockup ------------------------------------------------------- */
-
-.intro-lockup {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 14px;
-  margin-bottom: clamp(24px, 4vh, 48px);
-  animation: intro-rise 0.9s ease-out both;
-}
-
-.intro-prism {
-  width: clamp(78px, 8vw, 120px);
-  height: auto;
-  filter: drop-shadow(0 0 28px rgba(166, 71, 255, 0.55));
-  animation: prism-float 6s ease-in-out infinite;
-}
-
-@keyframes prism-float {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-8px); }
-}
-
-.intro-wordmark {
-  font-weight: 500;
-  font-size: clamp(1.1rem, 1.6vw, 1.6rem);
-  letter-spacing: 0.34em;
-  text-indent: 0.34em;
-  color: var(--text);
-  opacity: 0.92;
-}
-
-.intro-tm {
-  font-size: 0.42em;
-  vertical-align: super;
-  letter-spacing: 0;
-  opacity: 0.75;
-}
+/* The Agent One prism + wordmark lockup lived here (.intro-lockup,
+   .intro-prism, .intro-wordmark, .intro-tm and the prism-float keyframes).
+   Removed with the markup in V5 - the headline is now the first thing in
+   the stack. */
 
 /* --- Headline ---------------------------------------------------------- */
 
@@ -143,12 +109,17 @@
   animation: intro-rise 0.9s ease-out 0.1s both;
 }
 
+/* "MEET EXTREME" is 12 characters against the old top line's 4, so the
+   headline is sized off the longer line now - otherwise it overruns the
+   viewport on anything narrower than a booth screen. nowrap keeps each
+   line whole rather than letting "EXTREME" drop on its own. */
 .intro-headline-top,
 .intro-headline-main {
   font-weight: 700;
   letter-spacing: -0.02em;
-  font-size: clamp(3.4rem, 8.5vw, 8.5rem);
+  font-size: clamp(2.3rem, 6.2vw, 6.6rem);
   text-transform: uppercase;
+  white-space: nowrap;
 }
 
 .intro-headline-top {
@@ -320,7 +291,6 @@
 
 @media (prefers-reduced-motion: reduce) {
   .neon-streak,
-  .intro-prism,
   .intro-cta {
     animation: none !important;
   }

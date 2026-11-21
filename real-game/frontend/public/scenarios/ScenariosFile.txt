@@ -35,22 +35,22 @@ Resolution:
 Plug in ports 7, 9, 10, 11 to bring the link back online
 
 DataCenterScenario1
-Agent One: "There was a cable break between the racks, I have staged and implemented the failover to another link automatically. There was no service disruption in your Fabric network."
+Agent One: "Uplink connectivity down between Core 1 and Core 2. Failover to redundant uplink staged."
 
 Resolution:
-Plug in ports 13, 15, 16, 17 to celebrate the resiliency of Extreme Fabric Connect
+Plug in ports 13, 15, 16, 17 to restore the connectivity
 
 DataCenterScenario2
-Agent One: "There was a cable break between the racks, I have staged and implemented the failover to another link automatically. There was no service disruption in your Fabric network."
+Agent One: "Uplink connectivity down between Core 1 and Core 2. Failover to redundant uplink staged."
 
 Resolution:
-Plug in ports 14, 15, 16, 18 to celebrate the resiliency of Extreme Fabric Connect
+Plug in ports 14, 15, 16, 18 to restore the connectivity
 
 DataCenterScenario3
-Agent One: "There was a cable break between the racks, I have staged and implemented the failover to another link automatically. There was no service disruption in your Fabric network."
+Agent One: "Uplink connectivity down between Core 1 and Core 2. Failover to redundant uplink staged."
 
 Resolution:
-Plug in ports 13, 14, 16, 17 to celebrate the resiliency of Extreme Fabric Connect
+Plug in ports 13, 14, 16, 17 to restore the connectivity
 
 FirmwareScenario1
 Agent One: "These 3 switches are running an old firmware version, I have downloaded and staged the firmware upgrade to version 9.3.0.0, let me know when you want to execute the upgrade"

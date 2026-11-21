@@ -185,18 +185,10 @@ function IntroVideo({ onGameStart, onStartMission }) {
       </header>
 
       <div className="intro-stack">
-        <div className="intro-lockup">
-          <img
-            src="/agent-one-logo.svg"
-            className="intro-prism"
-            alt=""
-            aria-hidden="true"
-            draggable="false"
-          />
-          <div className="intro-wordmark">
-            AGENT ONE<span className="intro-tm">&#8482;</span>
-          </div>
-        </div>
+        {/* The Agent One prism + wordmark lockup used to sit here, above the
+            headline. Removed at the client's request (V5) along with every
+            other instance of the Agent One mark; the Extreme Networks logo in
+            the top bar is the only brand mark left on this screen. */}
 
         {phase === 'countdown' ? (
           <div className="intro-countdown">
@@ -209,7 +201,7 @@ function IntroVideo({ onGameStart, onStartMission }) {
         ) : (
           <>
             <h1 className="intro-headline">
-              <span className="intro-headline-top">MEET</span>
+              <span className="intro-headline-top">MEET EXTREME</span>
               <span className="intro-headline-main">
                 AGENT <em className="intro-headline-one">ONE</em>
                 <span className="intro-headline-tm">&#8482;</span>

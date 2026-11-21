@@ -252,21 +252,12 @@ function SwitchChassis({ requiredPorts = [], pluggedPorts = [] }) {
         ))}
       </g>
 
+      {/* The white badge disc carrying the traced Extreme "E" sat here, at
+          cx 55 / cy 78. Removed at the client's request (V5). Only the model
+          number is left on the left end plate, re-centred vertically now
+          that the disc above it is gone. */}
       <g>
-        <circle cx="55" cy="78" r="26" fill="#0d0a18" fillOpacity="0.5" />
-        <circle cx="55" cy="78" r="26" fill="none" stroke="#ffffff" strokeOpacity="0.15" strokeWidth="1.5" />
-        <circle cx="55" cy="78" r="17" fill="#ffffff" />
-        {/* Extreme brand "E" mark - outline traced pixel-for-pixel from the
-            Extreme Networks logo (public/extreme-logo.png, 51x55 source),
-            recoloured to the indigo badge treatment. Two shapes: the main
-            body (top bar + spine + bottom bar, with the signature 45-degree
-            cut on the lower-left corner) and the detached floating middle
-            bar that never touches the spine - the distinctive Extreme "E". */}
-        <svg x="45" y="67" width="20" height="22" viewBox="0 0 51 55" overflow="visible">
-          <path fill="#20004c" d="M0,0 H51 V12 H12 V34 L3,42 H51 V55 H11 L0,44 Z" />
-          <rect fill="#20004c" x="22" y="22" width="22" height="12" />
-        </svg>
-        <text x="55" y="118" textAnchor="middle" fontWeight="700" fontSize="9" letterSpacing="1" fill="#ffffff" fillOpacity="0.55">5420-24P</text>
+        <text x="55" y="82" textAnchor="middle" fontWeight="700" fontSize="10" letterSpacing="1" fill="#ffffff" fillOpacity="0.55">5420-24P</text>
       </g>
 
       {PORT_LAYOUT.map((p) => (

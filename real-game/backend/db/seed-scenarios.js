@@ -65,9 +65,9 @@ const scenarios = [
     name: "DataCenterScenario1",
     category: "DataCenter",
     variant: 1,
-    agent_message: "There was a cable break between the racks, I have staged and implemented the failover to another link automatically. There was no service disruption in your Fabric network.",
+    agent_message: "Uplink connectivity down between Core 1 and Core 2. Failover to redundant uplink staged.",
     required_ports: [13, 15, 16, 17],
-    success_message: "The resilience of Extreme Fabric Connect is celebrated!",
+    success_message: "Connectivity Restored!",
     background_image: "DataCenterScenario1.png",
     success_image: "DataCenterScenarioSuccessPage.png",
   },
@@ -75,9 +75,9 @@ const scenarios = [
     name: "DataCenterScenario2",
     category: "DataCenter",
     variant: 2,
-    agent_message: "There was a cable break between the racks, I have staged and implemented the failover to another link automatically. There was no service disruption in your Fabric network.",
+    agent_message: "Uplink connectivity down between Core 1 and Core 2. Failover to redundant uplink staged.",
     required_ports: [14, 15, 16, 18],
-    success_message: "The resilience of Extreme Fabric Connect is celebrated!",
+    success_message: "Connectivity Restored!",
     background_image: "DataCenterScenario2.png",
     success_image: "DataCenterScenarioSuccessPage.png",
   },
@@ -85,9 +85,9 @@ const scenarios = [
     name: "DataCenterScenario3",
     category: "DataCenter",
     variant: 3,
-    agent_message: "There was a cable break between the racks, I have staged and implemented the failover to another link automatically. There was no service disruption in your Fabric network.",
+    agent_message: "Uplink connectivity down between Core 1 and Core 2. Failover to redundant uplink staged.",
     required_ports: [13, 14, 16, 17],
-    success_message: "The resilience of Extreme Fabric Connect is celebrated!",
+    success_message: "Connectivity Restored!",
     background_image: "DataCenterScenario3.png",
     success_image: "DataCenterScenarioSuccessPage.png",
   },
@@ -131,6 +131,11 @@ function seedScenarios(database) {
 
     if (result.count > 0) {
       console.log(`✅ Scenarios already seeded (${result.count} scenarios found)`);
+      // Seeding only ever runs against an empty table, so a copy change in
+      // this file would never reach a machine that has already played a
+      // round - the client's kiosk included. Push the wording through on
+      // every boot instead.
+      syncScenarioCopy(dbInstance);
       return;
     }
 
@@ -169,4 +174,44 @@ function seedScenarios(database) {
   }
 }
 
-module.exports = { seedScenarios };
+// Brings the agent message and success message of an existing database in
+// line with the table above, matched on `name`. Deliberately does NOT touch
+// required_ports: the port lists are what the physical cabling at the booth
+// is set up for, and silently rewriting them on a boot would be a far worse
+// failure than stale copy. Idempotent - a boot with nothing to change
+// reports 0 and writes nothing.
+function syncScenarioCopy(database) {
+  const dbInstance = database || db;
+  try {
+    const update = dbInstance.prepare(`
+      UPDATE scenarios
+         SET agent_message = ?, success_message = ?
+       WHERE name = ?
+         AND (agent_message IS NOT ? OR success_message IS NOT ?)
+    `);
+
+    let changed = 0;
+    const transaction = dbInstance.transaction((rows) => {
+      for (const s of rows) {
+        const info = update.run(
+          s.agent_message,
+          s.success_message,
+          s.name,
+          s.agent_message,
+          s.success_message
+        );
+        changed += info.changes;
+      }
+    });
+
+    transaction(scenarios);
+
+    if (changed > 0) {
+      console.log(`✅ Updated wording on ${changed} scenario(s) to match the current build`);
+    }
+  } catch (error) {
+    console.error("❌ Failed to sync scenario wording:", error.message);
+  }
+}
+
+module.exports = { seedScenarios, syncScenarioCopy };

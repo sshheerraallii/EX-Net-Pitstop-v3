@@ -59,12 +59,7 @@
   margin-bottom: 34px;
 }
 
-.splb-mark {
-  width: 54px;
-  height: 54px;
-  flex-shrink: 0;
-  filter: drop-shadow(0 6px 22px rgba(117, 25, 249, 0.4));
-}
+/* .splb-mark (the Agent One prism) removed in V5 with its markup. */
 
 .splb-titles {
   flex: 1;
@@ -231,11 +226,6 @@
   .splb-head {
     gap: 12px;
     margin-bottom: 22px;
-  }
-
-  .splb-mark {
-    width: 40px;
-    height: 40px;
   }
 
   .splb-row {

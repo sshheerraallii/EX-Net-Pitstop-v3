@@ -5,7 +5,7 @@ import AgentChatBubble from './AgentChatBubble'
 function taskCopy(scenario) {
   if (scenario.name.includes('AP')) return 'reboot the Access Points'
   if (scenario.name.includes('Branch')) return 'bring the branch back online'
-  if (scenario.name.includes('DataCenter')) return 'celebrate the resiliency of Extreme Fabric Connect'
+  if (scenario.name.includes('DataCenter')) return 'restore the connectivity'
   return 'upgrade the Firmware'
 }
 

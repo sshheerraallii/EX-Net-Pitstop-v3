@@ -7,21 +7,12 @@ import './AgentChatBubble.css'
 // bubble and lands FIRST; the chat bubble then pops in below it, "thinks",
 // and types Agent One's message out character by character.
 
-function AgentOneMark() {
-  // The real Extreme "Agent One" product mark - the colorful prism/triangle
-  // logo, served as a static asset (public/agent-one-logo.svg) the same way
-  // the Extreme wordmark is. Replaces the earlier off-brand robot mascot so
-  // the in-game agent matches Extreme Platform ONE's actual Agent One UI.
-  return (
-    <img
-      src="/agent-one-logo.svg"
-      className="agent-chat-avatar-icon"
-      alt=""
-      aria-hidden="true"
-      draggable="false"
-    />
-  )
-}
+// The Agent One prism mark used to render as a circular avatar below the
+// bubble. Removed in V5 - the client asked for the Agent One logo to come
+// off every screen. The "AGENT ONE" name in the bubble header is what
+// identifies the speaker now. Dropping the avatar row also takes 74px off
+// the widget's height, which is what used to push the Nudge off the top of
+// the image area on short screens.
 
 // `message` is what Agent One types out. `taskText` is optional - when
 // given, it renders as the Nudge panel above the bubble (used for the
@@ -109,13 +100,6 @@ function AgentChatBubble({ message, taskText, messageKey }) {
             </>
           )}
         </p>
-      </div>
-
-      <div className={`agent-chat-avatar-row ${bubbleVisible ? 'visible' : ''}`}>
-        <div className="agent-chat-avatar">
-          <span className="agent-chat-avatar-ring"></span>
-          <AgentOneMark />
-        </div>
       </div>
     </div>
   )

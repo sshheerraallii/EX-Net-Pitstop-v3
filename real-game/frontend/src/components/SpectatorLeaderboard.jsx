@@ -117,7 +117,9 @@ function SpectatorLeaderboard() {
 
       <div className="splb-inner">
         <header className="splb-head">
-          <img src="/agent-one-logo.svg" className="splb-mark" alt="" aria-hidden="true" />
+          {/* Agent One prism mark removed in V5 along with every other
+              instance of it. The Extreme logo in .splb-bg still brands
+              this screen. */}
           <div className="splb-titles">
             <h1>Leaderboard</h1>
             <p>{session && session.name ? session.name : 'Live session'}</p>
