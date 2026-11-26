@@ -1,16 +1,28 @@
+/* A full board (header + 10 rows) is taller than a 768px laptop screen, and
+   this was `align-items: center` inside `overflow: hidden`. Centred content
+   that outgrows its box spills equally out of BOTH ends, so the title went
+   off the top and the last rows off the bottom, with no scrollbar to reach
+   either - which is exactly what the booth laptop showed.
+   `safe center` keeps the centring while it fits and falls back to top
+   alignment the moment it doesn't, and the scroll lives on .splb-inner so
+   anything still past the bottom can be reached. The vh-scaled sizing
+   further down is what stops it coming to that on a normal screen.
+   The scroll deliberately is NOT on .splb: this element is .neon-ambient,
+   whose ::before sweep is inset -20% and would hand the container ~150px of
+   phantom scroll height on an otherwise perfectly fitting board. */
 .splb {
   position: relative;
   width: 100%;
   height: 100%;
   display: flex;
-  align-items: center;
+  align-items: safe center;
   justify-content: center;
   overflow: hidden;
   background:
     radial-gradient(circle at 15% 10%, rgba(117, 25, 249, 0.16) 0%, transparent 45%),
     radial-gradient(circle at 85% 85%, rgba(125, 118, 242, 0.12) 0%, transparent 45%),
     var(--bg);
-  padding: 40px;
+  padding: clamp(16px, 3.2vh, 40px);
 }
 
 /* Same background-layer wordmark treatment as the result screen. */
@@ -50,13 +62,20 @@
   z-index: 1;
   width: 100%;
   max-width: 1100px;
+  max-height: 100%;
+  overflow-y: auto;
+  overflow-x: hidden;
 }
 
+/* Everything from here down carries a vh term so the whole board shrinks
+   with the screen instead of keeping one size and overflowing. The rem
+   values are the floor and the ceiling: on the booth display the ceiling
+   wins and nothing looks any different from before. */
 .splb-head {
   display: flex;
   align-items: center;
   gap: 20px;
-  margin-bottom: 34px;
+  margin-bottom: clamp(14px, 3vh, 34px);
 }
 
 /* .splb-mark (the Agent One prism) removed in V5 with its markup. */
@@ -68,7 +87,7 @@
 
 .splb-titles h1 {
   margin: 0;
-  font-size: clamp(2rem, 4vw, 3rem);
+  font-size: clamp(1.5rem, min(4vw, 3.6vh), 3rem);
   font-weight: 700;
   letter-spacing: -0.01em;
   color: var(--text);
@@ -140,9 +159,9 @@
   grid-template-columns: 90px 1fr 1fr 140px;
   align-items: center;
   gap: 16px;
-  padding: 16px 22px;
+  padding: clamp(8px, 1.5vh, 16px) 22px;
   border-radius: 14px;
-  font-size: clamp(1rem, 1.9vw, 1.35rem);
+  font-size: clamp(0.85rem, min(1.9vw, 2vh), 1.35rem);
   color: var(--text);
 }
 
@@ -159,7 +178,7 @@
 .splb-table .splb-row:not(.splb-row--header) {
   background: rgba(255, 255, 255, 0.02);
   border: 1px solid rgba(125, 118, 242, 0.1);
-  margin-bottom: 10px;
+  margin-bottom: clamp(5px, 1vh, 10px);
   animation: splbRowIn 0.45s ease-out both;
 }
 
@@ -207,8 +226,8 @@
 }
 
 .splb-medal {
-  width: 34px;
-  height: 34px;
+  width: clamp(24px, 3.4vh, 34px);
+  height: clamp(24px, 3.4vh, 34px);
 }
 
 .splb-rank-plain {

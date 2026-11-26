@@ -1,16 +1,27 @@
+/* `overflow-y: auto` was already here, but paired with `align-items: center`
+   it does not help: a centred flex item taller than its box overflows past
+   the container's own start edge, and that part cannot be scrolled back to.
+   So "Game Complete!" went off the top of the laptop screen with no way to
+   reach it, and the bottom leaderboard rows went off the end.
+   `safe center` drops to top alignment as soon as the content stops fitting,
+   and the scroll moves onto .result-container so it actually reaches
+   everything. The vh-scaled sizing below keeps it from overflowing in the
+   first place on a normal screen. The scroll is deliberately NOT on
+   .result-screen: the ambient sweep pseudo-element is inset -20% and would
+   give the container phantom scroll height on a screen that already fits. */
 .result-screen {
   position: relative;
   width: 100%;
   height: 100%;
   display: flex;
-  align-items: center;
+  align-items: safe center;
   justify-content: center;
   background:
     radial-gradient(circle at 15% 10%, rgba(117, 25, 249, 0.16) 0%, transparent 45%),
     radial-gradient(circle at 85% 85%, rgba(125, 118, 242, 0.12) 0%, transparent 45%),
     var(--bg);
-  padding: 20px;
-  overflow-y: auto;
+  padding: clamp(12px, 2vh, 20px);
+  overflow: hidden;
 }
 
 .result-container {
@@ -18,6 +29,9 @@
   z-index: 1;
   width: 100%;
   max-width: 900px;
+  max-height: 100%;
+  overflow-y: auto;
+  overflow-x: hidden;
   animation: slideUp 0.4s ease-out;
 }
 
@@ -64,9 +78,12 @@
   }
 }
 
+/* As on the spectator board, everything below carries a vh term so the whole
+   screen shrinks rather than overflowing. The rem ceilings mean the booth
+   display renders exactly as before. */
 .result-header {
   text-align: center;
-  margin-bottom: 40px;
+  margin-bottom: clamp(16px, 3.6vh, 40px);
 }
 
 /* Same checkmark-badge language as the success screens between scenarios -
@@ -76,12 +93,12 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 76px;
-  height: 76px;
-  margin: 0 auto 18px;
+  width: clamp(48px, 7vh, 76px);
+  height: clamp(48px, 7vh, 76px);
+  margin: 0 auto clamp(8px, 1.6vh, 18px);
   background: var(--success);
   border-radius: 50%;
-  font-size: 2.6rem;
+  font-size: clamp(1.6rem, 3.4vh, 2.6rem);
   color: #fff;
   box-shadow: 0 10px 34px rgba(23, 178, 106, 0.45);
   animation: resultBadgeScaleIn 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) both;
@@ -99,14 +116,14 @@
 }
 
 .result-header h1 {
-  font-size: 2.5rem;
+  font-size: clamp(1.5rem, 3.4vh, 2.5rem);
   font-weight: 700;
   color: var(--text);
-  margin-bottom: 10px;
+  margin-bottom: clamp(5px, 1vh, 10px);
 }
 
 .player-name {
-  font-size: 1.3rem;
+  font-size: clamp(0.95rem, 1.8vh, 1.3rem);
   color: var(--text-muted);
   margin: 0;
 }
@@ -114,8 +131,8 @@
 .result-content {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 30px;
-  margin-bottom: 40px;
+  gap: clamp(16px, 2.6vh, 30px);
+  margin-bottom: clamp(16px, 3.6vh, 40px);
 }
 
 .time-section {
@@ -126,7 +143,7 @@
 
 .time-display {
   text-align: center;
-  padding: 30px;
+  padding: clamp(14px, 2.6vh, 30px);
   background: var(--success-soft);
   border: 2px solid rgba(23, 178, 106, 0.3);
   border-radius: 16px;
@@ -142,11 +159,11 @@
 }
 
 .time-value {
-  font-size: 2.5rem;
+  font-size: clamp(1.7rem, 3.6vh, 2.5rem);
   font-weight: 700;
   color: var(--success);
   font-variant-numeric: tabular-nums;
-  margin-bottom: 10px;
+  margin-bottom: clamp(5px, 1vh, 10px);
 }
 
 .penalty-info {
@@ -307,7 +324,7 @@
   grid-template-columns: 50px 1fr 100px;
   align-items: center;
   gap: 12px;
-  padding: 12px;
+  padding: clamp(6px, 1.2vh, 12px) 12px;
   background: rgba(255, 255, 255, 0.02);
   font-size: 0.9rem;
   border-bottom: 1px solid rgba(255, 255, 255, 0.05);

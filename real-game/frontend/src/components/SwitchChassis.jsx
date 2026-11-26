@@ -6,9 +6,14 @@ import './SwitchChassis.css'
 // chassis finish, vent perforation strips, SFP/MGMT/CONSOLE/USB cluster and
 // status LEDs. Replaces the old approach (a photo of a real switch floating
 // in dead space, with a transparent overlay glued on by pixel coordinates)
-// so the layout, colors, and port math are all ours - matching the real
-// hardware's port-pairing scheme (odd port on top, even port below, same
-// column; 12 ports per block, two blocks).
+// so the layout, colors, and port math are all ours.
+//
+// Port grouping matches the actual X435-24P-4S on the booth bench: the odd
+// port sits on top with its even partner directly below, and the 12 columns
+// are split into THREE blocks of four (1-8, 9-16, 17-24) rather than two
+// blocks of six. Players read the physical switch and this drawing side by
+// side while hunting for a port, so the gaps have to fall in the same places
+// or they count columns from the wrong group.
 
 const PORT_W = 44
 const PORT_H = 27
@@ -16,22 +21,27 @@ const ROW0_Y = 40
 const ROW1_Y = 78
 const BLOCK1_X = 110
 const PORT_GAP_X = 9
-const BLOCK_WIDTH = 6 * PORT_W + 5 * PORT_GAP_X
+const BLOCK_COLS = 4
+const BLOCK_COUNT = 3
+const BLOCK_WIDTH = BLOCK_COLS * PORT_W + (BLOCK_COLS - 1) * PORT_GAP_X
 const BLOCK_GAP = 40
-const BLOCK2_X = BLOCK1_X + BLOCK_WIDTH + BLOCK_GAP
+const BLOCK_PITCH = BLOCK_WIDTH + BLOCK_GAP
+const PORTS_RIGHT_X = BLOCK1_X + BLOCK_COUNT * BLOCK_WIDTH + (BLOCK_COUNT - 1) * BLOCK_GAP
 
 const VIEW_W = 1220
 const VIEW_H = 156
 
 function buildPortLayout() {
   const ports = []
-  for (let col = 0; col < 6; col++) {
-    ports.push({ port: col * 2 + 1, x: BLOCK1_X + col * (PORT_W + PORT_GAP_X), y: ROW0_Y })
-    ports.push({ port: col * 2 + 2, x: BLOCK1_X + col * (PORT_W + PORT_GAP_X), y: ROW1_Y })
-  }
-  for (let col = 0; col < 6; col++) {
-    ports.push({ port: 13 + col * 2, x: BLOCK2_X + col * (PORT_W + PORT_GAP_X), y: ROW0_Y })
-    ports.push({ port: 14 + col * 2, x: BLOCK2_X + col * (PORT_W + PORT_GAP_X), y: ROW1_Y })
+  for (let block = 0; block < BLOCK_COUNT; block++) {
+    const blockX = BLOCK1_X + block * BLOCK_PITCH
+    for (let col = 0; col < BLOCK_COLS; col++) {
+      const x = blockX + col * (PORT_W + PORT_GAP_X)
+      // Block 0 carries 1-8, block 1 carries 9-16, block 2 carries 17-24.
+      const top = block * BLOCK_COLS * 2 + col * 2 + 1
+      ports.push({ port: top, x, y: ROW0_Y })
+      ports.push({ port: top + 1, x, y: ROW1_Y })
+    }
   }
   return ports
 }
@@ -181,7 +191,7 @@ function Port({ port, x, y, active, plugged }) {
 
 function SwitchChassis({ requiredPorts = [], pluggedPorts = [] }) {
   const isRequired = (port) => requiredPorts.includes(port)
-  const rightX = BLOCK2_X + BLOCK_WIDTH + 40
+  const rightX = PORTS_RIGHT_X + 40
   const mgmtX = rightX + 78
   const usbX = mgmtX + 54
   const statusX = usbX + 40
